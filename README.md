@@ -5,11 +5,20 @@
 ## Fonctionnalités de la version 0.1
 
 - Accueil Android natif, sombre, optimisé pour téléphone et tablette.
-- Catalogue local de **14 applications et services WarLike** fourni avec l'APK dans `app/src/main/assets/apps.json`.
+- Catalogue local de **20 applications et services WarLike** fourni avec l'APK dans `app/src/main/assets/apps.json`.
 - Recherche, filtres par usage et favoris conservés sur le téléphone via `SharedPreferences`.
 - Ouverture explicite des services HTTPS via les intents Android.
 - Aucun navigateur intégré, pas de WebView ni de PWA.
 - Les services web ne sont **pas** annoncés comme APK Android autonomes.
+
+## Vérifier une modification
+
+```sh
+python3 -m unittest discover -s tests     # catalogues et règles, sans Android
+python3 tools/check_catalog.py
+```
+
+L'application écarte sans rien dire une entrée de catalogue qu'elle n'admet pas, et affiche une liste vide si le fichier est mal formé. `tools/check_catalog.py` applique les mêmes règles avant la compilation : adresse admise, catégorie qui a un filtre, identifiants uniques, registre des APK conforme. Les tests vérifient aussi que ces règles sont toujours celles du code Kotlin.
 
 ## Compiler un APK
 
